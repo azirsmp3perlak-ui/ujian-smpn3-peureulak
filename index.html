@@ -3538,7 +3538,7 @@
             try {
                 const normalized = raw
                     .replace(/^[^{]*({[\s\S]*})[^}]*$/, '$1')
-                    .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":');
+                    .replace(/(^|[{,])(\s*)(['"]?)([a-zA-Z0-9_]+)\3\s*:/gm, '$1$2"$4":');
                 const parsed = JSON.parse(normalized);
                 if (!parsed.apiKey || !parsed.projectId) {
                     throw new Error('apiKey atau projectId tidak ditemukan');
