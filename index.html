@@ -31,9 +31,15 @@
             background-size: cover;
             background-position: center;
         }
+
+        #admin-modal, #admin-modal input, #admin-modal textarea,
+        #question-editor-modal, #question-editor-modal input, #question-editor-modal textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 h-full flex flex-col no-select" oncontextmenu="return !examActive" oncopy="return false" oncut="return false" onpaste="return false">
+<body class="bg-slate-50 text-slate-800 h-full flex flex-col no-select" oncontextmenu="return !examActive" oncopy="return !examActive" oncut="return !examActive" onpaste="return !examActive">
 
     <!-- HEADER / NAVBAR -->
     <header class="bg-teal-700 text-white shadow-md sticky top-0 z-40 border-b border-teal-600">
