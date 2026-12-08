@@ -292,6 +292,12 @@
   }
 
 
+  .collapse {
+    visibility: collapse;
+  }
+  .visible {
+    visibility: visible;
+  }
   .absolute {
     position: absolute;
   }
@@ -315,6 +321,9 @@
   }
   .right-0 {
     right: 0px;
+  }
+  .z-10 {
+    z-index: 10;
   }
   .z-40 {
     z-index: 40;
@@ -424,11 +433,17 @@
   .hidden {
     display: none;
   }
+  .inline {
+    display: inline;
+  }
   .inline-block {
     display: inline-block;
   }
   .inline-flex {
     display: inline-flex;
+  }
+  .list-item {
+    display: list-item;
   }
   .table {
     display: table;
@@ -460,6 +475,9 @@
   .h-24 {
     height: calc(var(--spacing) * 24);
   }
+  .h-\[94vh\] {
+    height: 94vh;
+  }
   .h-\[180px\] {
     height: 180px;
   }
@@ -481,8 +499,8 @@
   .max-h-\[90vh\] {
     max-height: 90vh;
   }
-  .max-h-\[92vh\] {
-    max-height: 92vh;
+  .max-h-\[96vh\] {
+    max-height: 96vh;
   }
   .min-h-\[64px\] {
     min-height: 64px;
@@ -523,6 +541,9 @@
   .w-44 {
     width: calc(var(--spacing) * 44);
   }
+  .w-\[98vw\] {
+    width: 98vw;
+  }
   .w-auto {
     width: auto;
   }
@@ -532,14 +553,14 @@
   .max-w-4xl {
     max-width: var(--container-4xl);
   }
-  .max-w-5xl {
-    max-width: var(--container-5xl);
-  }
   .max-w-6xl {
     max-width: var(--container-6xl);
   }
   .max-w-\[15rem\] {
     max-width: 15rem;
+  }
+  .max-w-\[1400px\] {
+    max-width: 1400px;
   }
   .max-w-full {
     max-width: 100%;
@@ -556,11 +577,20 @@
   .max-w-xs {
     max-width: var(--container-xs);
   }
+  .min-w-\[70px\] {
+    min-width: 70px;
+  }
+  .min-w-full {
+    min-width: 100%;
+  }
   .shrink-0 {
     flex-shrink: 0;
   }
   .flex-grow {
     flex-grow: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
   }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
@@ -594,6 +624,9 @@
   }
   .items-center {
     align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
   }
   .items-start {
     align-items: flex-start;
@@ -710,6 +743,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .overflow-auto {
+    overflow: auto;
   }
   .overflow-hidden {
     overflow: hidden;
@@ -1113,6 +1149,9 @@
   .text-right {
     text-align: right;
   }
+  .align-bottom {
+    vertical-align: bottom;
+  }
   .font-mono {
     font-family: var(--font-mono);
   }
@@ -1205,6 +1244,9 @@
     --tw-tracking: var(--tracking-widest);
     letter-spacing: var(--tracking-widest);
   }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
   .whitespace-pre-line {
     white-space: pre-line;
   }
@@ -1279,6 +1321,9 @@
   }
   .text-sky-900 {
     color: var(--color-sky-900);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
   }
   .text-slate-400 {
     color: var(--color-slate-400);
@@ -1395,6 +1440,10 @@
   }
   .backdrop-blur-sm {
     --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-filter {
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
     backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   }
@@ -2298,7 +2347,7 @@
 
     <!-- MODAL PANEL GURU / ADMIN -->
     <div id="admin-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[92vh] overflow-hidden flex flex-col">
+        <div class="bg-white rounded-2xl shadow-2xl w-[98vw] max-w-[1400px] h-[94vh] max-h-[96vh] overflow-hidden flex flex-col">
             <!-- Header Modal Admin -->
             <div class="bg-teal-700 text-white p-5 flex justify-between items-center">
                 <div class="flex items-center space-x-2">
@@ -2471,6 +2520,19 @@
                             </div>
                         </div>
 
+                        <div class="space-y-3 bg-white border border-slate-200 rounded-xl p-4">
+                            <div class="flex flex-wrap items-end gap-2 justify-between">
+                                <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-table-cells text-teal-600 mr-2"></i>Rekap Daftar Nilai per Siswa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <select id="matriks-semester" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="Ganjil">Semester Ganjil</option><option value="Genap">Semester Genap</option></select>
+                                    <select id="matriks-grade" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="ALL">Semua Kelas</option><option value="VII">Kelas VII</option><option value="VIII">Kelas VIII</option><option value="IX">Kelas IX</option></select>
+                                    <button type="button" onclick="renderRekapMatriks()" class="bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Tampilkan</button>
+                                    <button type="button" onclick="downloadRekapMatriks()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">Download Matriks (Excel)</button>
+                                </div>
+                            </div>
+                            <div id="matriks-wrap" class="overflow-auto max-h-[60vh] border border-slate-200 rounded-xl"></div>
+                            <p id="matriks-info" class="text-xs text-slate-500"></p>
+                        </div>
                         <div class="space-y-2 bg-amber-50 border border-amber-200 rounded-xl p-4">
                             <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-life-ring text-amber-600 mr-2"></i>Pulihkan Nilai dari Kode Bukti</h4>
                             <p class="text-xs text-slate-600">Jika nilai siswa tidak muncul di rekap, minta kode bukti dari layar hasil siswa (salinan atau foto), lalu tempel di sini.</p>
@@ -2480,9 +2542,9 @@
                         </div>
                         <div class="space-y-3">
                             <h4 class="font-bold text-slate-800 text-sm flex items-center"><i class="fa-solid fa-users text-teal-600 mr-2"></i> Daftar Nilai Siswa Masuk</h4>
-                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <div class="overflow-auto max-h-[60vh] border border-slate-200 rounded-xl">
                                 <table class="w-full text-left text-xs">
-                                    <thead class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
+                                    <thead class="sticky top-0 z-10 bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
                                         <tr>
                                             <th class="p-3">No</th>
                                             <th class="p-3">Waktu Selesai</th>
@@ -2668,6 +2730,12 @@
                                 </div>
                             </div>
 
+                            <div class="space-y-2 bg-teal-50 border border-teal-200 rounded-xl p-4">
+                                <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-square-check text-teal-600 mr-2"></i>KKM (Kriteria Ketuntasan Minimal)</h4>
+                                <p class="text-xs text-slate-600">Nilai di bawah KKM berstatus REMEDIAL dan ditandai merah. Kosongkan KKM per mapel untuk memakai KKM default.</p>
+                                <div class="flex items-center gap-2"><label class="text-xs font-semibold text-slate-600">KKM default:</label><input type="number" id="set-kkm-default" min="0" max="100" class="w-24 px-3 py-2 border border-slate-200 rounded-xl text-xs"></div>
+                                <div id="set-kkm-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                            </div>
                             <div id="settings-sync-status" class="hidden text-[11px] font-semibold px-3 py-2 rounded-lg border"></div>
                             <div class="flex justify-between items-center pt-2 border-t border-slate-100">
                                 <button type="button" onclick="resetSiteSettings()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
@@ -3216,6 +3284,8 @@
         `;
 
         const defaultSiteSettings = {
+            kkmDefault: 75,
+            kkmPerMapel: {},
             dinasName: "DINAS PENDIDIKAN DAN KEBUDAYAAN KABUPATEN ACEH TIMUR",
             customDinasLogoDataUrl: "",
             hideDinasLogo: false,
@@ -3493,6 +3563,7 @@
         function loadBrandingSettingsUI() {
             refreshSettingsSyncStatus();
             const cfg = getSiteSettings();
+            renderKKMFields(cfg);
             document.getElementById('set-dinas-name').value = cfg.dinasName || defaultSiteSettings.dinasName;
             document.getElementById('set-school-name').value = cfg.schoolName;
             document.getElementById('set-exam-title').value = cfg.examTitle;
@@ -3628,6 +3699,45 @@
             }
         }
 
+        // ===== KKM (Kriteria Ketuntasan Minimal) =====
+        function getKKM(subject) {
+            const cfg = getSiteSettings();
+            const per = cfg.kkmPerMapel ? cfg.kkmPerMapel[subject] : undefined;
+            if (typeof per === 'number' && per >= 0 && per <= 100) return per;
+            const def = Number(cfg.kkmDefault);
+            return (def >= 0 && def <= 100) ? def : 75;
+        }
+
+        function renderKKMFields(cfg) {
+            const defEl = document.getElementById('set-kkm-default');
+            if (defEl) defEl.value = (cfg.kkmDefault !== undefined ? cfg.kkmDefault : 75);
+            const grid = document.getElementById('set-kkm-grid');
+            if (!grid) return;
+            const per = cfg.kkmPerMapel || {};
+            grid.innerHTML = SUBJECT_LIST.map((s, i) =>
+                '<label class="flex items-center justify-between gap-2 text-xs bg-white border border-slate-200 rounded-lg px-3 py-2">' +
+                '<span class="font-semibold text-slate-700">' + escHtml(s) + '</span>' +
+                '<input type="number" min="0" max="100" id="set-kkm-mapel-' + i + '" value="' + (per[s] !== undefined ? per[s] : '') + '" placeholder="default" class="w-20 px-2 py-1 border border-slate-200 rounded-lg text-xs">' +
+                '</label>').join('');
+        }
+
+        function readKKMDefault() {
+            const el = document.getElementById('set-kkm-default');
+            const v = el ? Number(el.value) : NaN;
+            return (!isNaN(v) && v >= 0 && v <= 100) ? v : 75;
+        }
+
+        function readKKMPerMapel() {
+            const out = {};
+            SUBJECT_LIST.forEach((s, i) => {
+                const el = document.getElementById('set-kkm-mapel-' + i);
+                if (!el || el.value === '') return;
+                const v = Number(el.value);
+                if (!isNaN(v) && v >= 0 && v <= 100) out[s] = v;
+            });
+            return out;
+        }
+
         function markSettingsDirty(flag) {
             localStorage.setItem(tenantStorageKey('siteSettingsDirty_smpn3prk_v7'), flag ? '1' : '0');
         }
@@ -3745,7 +3855,9 @@
                 bgImage: document.getElementById('set-bg-image').value.trim() || "Halaman smpn 3 peureulak.png",
                 customLogoDataUrl: uploadedTempLogoDataUrl,
                 hideSchoolLogo: tempHideSchoolLogo,
-                durationMinutes: isNaN(durationVal) || durationVal < 0 ? 0 : durationVal
+                durationMinutes: isNaN(durationVal) || durationVal < 0 ? 0 : durationVal,
+                kkmDefault: readKKMDefault(),
+                kkmPerMapel: readKKMPerMapel()
             };
 
             persistSiteSettingsLocally(newCfg);
@@ -5442,7 +5554,8 @@
             });
 
             const finalScore = mcTotalCount > 0 ? Math.round((correctCount / mcTotalCount) * 100) : 0;
-            const isPassed = finalScore >= 75;
+            const kkmUsed = getKKM(studentData.subject);
+            const isPassed = finalScore >= kkmUsed;
             const grade = studentData.grade || detectGradeFromClassName(studentData.class);
             const essaySummary = essayEntries.length > 0 ? essayEntries.join(' | ') : '-';
 
@@ -5464,6 +5577,7 @@
                 essayAnswers: essaySummary,
                 score: finalScore,
                 violations: violationCount,
+                kkm: kkmUsed,
                 status: isPassed ? "LULUS (Tuntas)" : "REMEDIAL (Belum Tuntas)"
             };
 
@@ -5562,6 +5676,102 @@
             } catch (e) { return null; }
         }
 
+        // ===== Rekap matriks nilai per siswa (kotak diwarnai sesuai KKM) =====
+        function getRekapSourceList() {
+            if (window.cloudReady) return Array.isArray(window.cloudResultsCache) ? window.cloudResultsCache.slice() : [];
+            try { return JSON.parse(localStorage.getItem(tenantStorageKey('examResults_smpn3prk_v7')) || '[]'); } catch (e) { return []; }
+        }
+
+        function recordTimeValue(r) {
+            if (typeof r.createdAt === 'number') return r.createdAt;
+            return Date.parse(r.createdAt || '') || 0;
+        }
+
+        function buildRekapMatriks(semester, grade) {
+            const byNisn = {};
+            getRekapSourceList().forEach(r => {
+                if ((r.semester || 'Ganjil') !== semester || r.ulangDiizinkan === true) return;
+                const cls = r.class || r.className || '';
+                const g = r.grade || detectGradeFromClassName(cls);
+                if (grade !== 'ALL' && g !== grade) return;
+                const nisn = String(r.nisn || '').trim();
+                if (!nisn) return;
+                const row = byNisn[nisn] || (byNisn[nisn] = { nisn: nisn, name: r.name || '', className: cls, scores: {} });
+                const t = recordTimeValue(r);
+                const prev = row.scores[r.subject];
+                if (!prev || t >= prev.t) {
+                    row.scores[r.subject] = { score: Number(r.score) || 0, kkm: (r.kkm !== undefined ? Number(r.kkm) : getKKM(r.subject)), t: t };
+                }
+            });
+            const rows = Object.keys(byNisn).map(k => byNisn[k]);
+            rows.sort((a, b) => (a.className || '').localeCompare(b.className || '') || (a.name || '').localeCompare(b.name || ''));
+            const subjects = SUBJECT_LIST.filter(s => rows.some(rw => rw.scores[s] !== undefined));
+            return { rows: rows, subjects: subjects };
+        }
+
+        function renderRekapMatriks() {
+            const wrap = document.getElementById('matriks-wrap');
+            if (!wrap) return;
+            const semester = (document.getElementById('matriks-semester') || {}).value || 'Ganjil';
+            const grade = (document.getElementById('matriks-grade') || {}).value || 'ALL';
+            const data = buildRekapMatriks(semester, grade);
+            window.__matriksData = { semester: semester, grade: grade, data: data };
+            const info = document.getElementById('matriks-info');
+            if (data.rows.length === 0) {
+                wrap.innerHTML = '<p class="p-4 text-center text-xs text-slate-400">Belum ada nilai untuk semester dan kelas ini.</p>';
+                if (info) info.textContent = '';
+                return;
+            }
+            let html = '<table class="min-w-full text-xs border-collapse"><thead class="sticky top-0 z-10 bg-slate-100"><tr>';
+            html += '<th class="p-2 border border-slate-200 text-left">No</th><th class="p-2 border border-slate-200 text-left">NISN</th><th class="p-2 border border-slate-200 text-left">Nama</th><th class="p-2 border border-slate-200 text-left">Kelas</th>';
+            data.subjects.forEach(s => { html += '<th class="p-2 border border-slate-200 text-center align-bottom min-w-[70px]">' + escHtml(s) + '</th>'; });
+            html += '<th class="p-2 border border-slate-200 text-center">Tuntas</th><th class="p-2 border border-slate-200 text-center">Rata-rata</th></tr></thead><tbody>';
+            data.rows.forEach((rw, i) => {
+                html += '<tr><td class="p-2 border border-slate-200">' + (i + 1) + '</td>' +
+                    '<td class="p-2 border border-slate-200 font-mono">' + escHtml(rw.nisn) + '</td>' +
+                    '<td class="p-2 border border-slate-200 font-semibold whitespace-nowrap">' + escHtml(rw.name) + '</td>' +
+                    '<td class="p-2 border border-slate-200">' + escHtml(rw.className) + '</td>';
+                let tuntas = 0, taken = 0, sum = 0;
+                data.subjects.forEach(s => {
+                    const c = rw.scores[s];
+                    if (!c) { html += '<td class="p-2 border border-slate-200 text-center text-slate-300">-</td>'; return; }
+                    taken++; sum += c.score;
+                    const ok = c.score >= c.kkm;
+                    if (ok) tuntas++;
+                    html += '<td class="p-2 border border-slate-200 text-center font-bold ' + (ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700') + '" title="KKM ' + c.kkm + '">' + c.score + '</td>';
+                });
+                const avg = taken ? (sum / taken).toFixed(1) : '-';
+                html += '<td class="p-2 border border-slate-200 text-center font-semibold">' + tuntas + '/' + taken + '</td>' +
+                    '<td class="p-2 border border-slate-200 text-center font-semibold">' + avg + '</td></tr>';
+            });
+            html += '</tbody></table>';
+            wrap.innerHTML = html;
+            if (info) info.textContent = data.rows.length + ' siswa, ' + data.subjects.length + ' mata pelajaran. Kotak hijau = mencapai KKM, merah = di bawah KKM.';
+        }
+
+        function downloadRekapMatriks() {
+            if (typeof XLSX === 'undefined') { showMessageBox('Pustaka Excel belum termuat. Periksa koneksi internet.', 'Gagal', 'warning'); return; }
+            const m = window.__matriksData;
+            if (!m || !m.data || m.data.rows.length === 0) { showMessageBox('Tampilkan rekap matriks dulu.', 'Info'); return; }
+            const aoa = [['No', 'NISN', 'Nama', 'Kelas'].concat(m.data.subjects, ['Tuntas', 'Rata-rata'])];
+            m.data.rows.forEach((rw, i) => {
+                const line = [i + 1, rw.nisn, rw.name, rw.className];
+                let tuntas = 0, taken = 0, sum = 0;
+                m.data.subjects.forEach(s => {
+                    const c = rw.scores[s];
+                    if (!c) { line.push(''); return; }
+                    taken++; sum += c.score;
+                    if (c.score >= c.kkm) tuntas++;
+                    line.push(c.score);
+                });
+                line.push(tuntas + '/' + taken, taken ? Number((sum / taken).toFixed(1)) : '');
+                aoa.push(line);
+            });
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Matriks');
+            XLSX.writeFile(wb, 'Matriks-Nilai-' + m.semester + '-' + m.grade + '.xlsx');
+        }
+
         async function restoreFromRecoveryCode() {
             const statusEl = document.getElementById('restore-status');
             const inputEl = document.getElementById('restore-code-input');
@@ -5599,7 +5809,8 @@
                 essayAnswers: b.e || '-',
                 score: b.sc,
                 violations: b.vi,
-                status: b.sc >= 75 ? 'LULUS (Tuntas)' : 'REMEDIAL (Belum Tuntas)',
+                status: b.sc >= getKKM(b.p) ? 'LULUS (Tuntas)' : 'REMEDIAL (Belum Tuntas)',
+                kkm: getKKM(b.p),
                 dipulihkan: true
             });
             renderAdminTable();
@@ -6030,7 +6241,7 @@
 
         // true = sudah pernah mengerjakan; false = belum; 'unverified' = Cloud tidak bisa dicek
         async function hasAlreadyTakenExam(nisn, sem, subject) {
-            const sameExam = (r) => String(r.nisn || '').trim() === nisn && (r.semester || 'Ganjil') === sem && r.subject === subject;
+            const sameExam = (r) => String(r.nisn || '').trim() === nisn && (r.semester || 'Ganjil') === sem && r.subject === subject && r.ulangDiizinkan !== true;
             if (window.cloudReady && typeof window.findCloudResults === 'function') {
                 try {
                     const list = await window.findCloudResults(nisn);
@@ -6048,29 +6259,31 @@
         }
 
         async function deleteExamResult(docId, rid) {
-            const ok = await showConfirmBox('Hapus data ujian ini agar siswa dapat mengerjakan ulang mata pelajaran tersebut?', 'Izinkan Ulang');
+            const ok = await showConfirmBox('Izinkan siswa ini mengulang ujian mapel tersebut? Nilai lama tetap disimpan sebagai riwayat dan ditandai "Diizinkan ulang".', 'Izinkan Ulang');
             if (!ok) return;
             const matches = (r) => (docId && r._docId === docId) || (rid && r.recordId === rid);
-            if (docId && window.cloudReady && typeof window.deleteCloudResult === 'function') {
+            const tanda = { ulangDiizinkan: true, ulangWaktu: new Date().toISOString() };
+            if (docId && window.cloudReady && typeof window.markCloudResultRetake === 'function') {
                 try {
-                    await window.deleteCloudResult(docId);
+                    await window.markCloudResultRetake(docId);
                 } catch (e) {
-                    showMessageBox('Gagal menghapus data dari Cloud: ' + ((e && e.message) || e), 'Gagal', 'warning');
+                    showMessageBox('Gagal menandai di Cloud: ' + ((e && e.message) || e), 'Gagal', 'warning');
                     return;
                 }
             }
             try {
                 const local = JSON.parse(localStorage.getItem(tenantStorageKey('examResults_smpn3prk_v7')) || '[]');
-                localStorage.setItem(tenantStorageKey('examResults_smpn3prk_v7'), JSON.stringify(local.filter(r => !matches(r))));
+                localStorage.setItem(tenantStorageKey('examResults_smpn3prk_v7'), JSON.stringify(local.map(r => matches(r) ? Object.assign({}, r, tanda) : r)));
             } catch (e) {}
             if (Array.isArray(window.cloudResultsCache)) {
-                window.cloudResultsCache = window.cloudResultsCache.filter(r => !matches(r));
+                window.cloudResultsCache = window.cloudResultsCache.map(r => matches(r) ? Object.assign({}, r, tanda) : r);
             }
             renderAdminTable();
-            showMessageBox('Data ujian dihapus. Siswa tersebut sekarang dapat mengerjakan ulang.', 'Berhasil');
+            showMessageBox('Siswa diizinkan mengulang. Nilai lama tetap tersimpan sebagai riwayat.', 'Berhasil');
         }
 
         function renderAdminTable() {
+            if (document.getElementById('matriks-wrap') && typeof renderRekapMatriks === 'function') renderRekapMatriks();
             const tbody = document.getElementById('admin-table-body');
             if (!tbody) return;
             tbody.innerHTML = '';
@@ -6113,7 +6326,7 @@
 
             list.forEach((item, index) => {
                 const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+                tr.className = "hover:bg-slate-50 transition border-b border-slate-100" + (Number(item.violations) > 0 ? " bg-rose-50" : "");
                 const essayText = item.essayAnswers && item.essayAnswers !== '-'
                     ? `<span class="text-purple-800 font-medium">${escHtml(item.essayAnswers)}</span>`
                     : `<span class="text-slate-400">-</span>`;
@@ -6125,10 +6338,10 @@
                     <td class="p-3 font-mono">${escHtml(item.nisn)}</td>
                     <td class="p-3 text-slate-600"><span class="px-1.5 py-0.5 bg-indigo-50 text-indigo-700 rounded text-[10px] font-bold mr-1">${escHtml(item.semester || 'Ganjil')}</span><span class="font-semibold text-teal-800">${escHtml(item.subject)}</span> (${escHtml(item.teacher)})</td>
                     <td class="p-3 text-center font-bold text-emerald-600">${escHtml(item.correct)}/${escHtml(item.total || 40)}</td>
-                    <td class="p-3 text-center font-bold text-teal-600 text-sm">${escHtml(item.score)}</td>
+                    <td class="p-3 text-center font-bold text-sm ${Number(item.score) >= (item.kkm !== undefined ? Number(item.kkm) : getKKM(item.subject)) ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'}">${escHtml(item.score)}</td>
                     <td class="p-3 text-[11px] max-w-xs">${essayText}</td>
                     <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${Number(item.violations) > 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}">${escHtml(item.violations)}x</span></td>
-                    <td class="p-3 text-center"><button type="button" class="btn-del-result px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-semibold"><i class="fa-solid fa-rotate-left mr-1"></i>Izinkan Ulang</button></td>
+                    <td class="p-3 text-center">${item.ulangDiizinkan ? '<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Diizinkan ulang</span>' : '<button type="button" class="btn-del-result px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-semibold"><i class="fa-solid fa-rotate-left mr-1"></i>Izinkan Ulang</button>'}</td>
                 `;
                 const btn = tr.querySelector('.btn-del-result');
                 if (btn) btn.addEventListener('click', () => deleteExamResult(item._docId || '', item.recordId || ''));
@@ -6221,7 +6434,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, addDoc, deleteDoc, getDocs, onSnapshot, collection, query, where, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, addDoc, deleteDoc, getDocs, onSnapshot, collection, query, where, deleteField, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const HARDCODED_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCpQxWJV-X9FlFX72XFXykaEKuQhoPaNuk",
@@ -6466,6 +6679,13 @@
                     const out = [];
                     snap.forEach((d) => out.push({ _docId: d.id, ...d.data() }));
                     return out;
+                };
+
+                window.markCloudResultRetake = async (docId) => {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'exam_results', docId), {
+                        ulangDiizinkan: true,
+                        ulangWaktu: new Date().toISOString()
+                    });
                 };
 
                 window.deleteCloudResult = async (docId) => {
