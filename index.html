@@ -1992,6 +1992,85 @@
         @keyframes guruFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
         @media (prefers-reduced-motion: reduce) { .guru-float { animation: none; } }
     </style>
+
+    <!-- ===== Lapisan tampilan: kursor tangan & detail visual ===== -->
+    <style id="ui-polish">
+        :root { --ui-accent: #0d9488; }
+
+        /* Kursor tangan pada semua elemen yang bisa diklik */
+        button:not(:disabled),
+        [role="button"]:not([aria-disabled="true"]),
+        [onclick],
+        a[href],
+        select,
+        summary,
+        label[for],
+        label:has(> input[type="checkbox"]),
+        label:has(> input[type="radio"]),
+        label:has(> input[type="file"]),
+        .cursor-pointer { cursor: pointer; }
+
+        /* Kursor "dilarang" untuk elemen yang tidak aktif */
+        button:disabled,
+        select:disabled,
+        input:disabled,
+        textarea:disabled,
+        [aria-disabled="true"] { cursor: not-allowed; }
+
+        /* Transisi halus pada tombol & kontrol */
+        button, [role="button"], a[href], label[for], select {
+            transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+            transition-duration: 160ms;
+            transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        button:not(:disabled):active { transform: translateY(1px) scale(0.98); }
+
+        /* Cincin fokus yang konsisten untuk navigasi keyboard */
+        button:focus-visible, a:focus-visible, [role="button"]:focus-visible, select:focus-visible {
+            outline: 2px solid var(--ui-accent);
+            outline-offset: 2px;
+        }
+
+        /* Kolom wajib: border netral, tanda * tetap menunjukkan wajib diisi */
+        input[class*="border-rose-200"], select[class*="border-rose-200"], textarea[class*="border-rose-200"] {
+            border-color: #cbd5e1;
+        }
+        input[class*="border-rose-200"]:focus, select[class*="border-rose-200"]:focus, textarea[class*="border-rose-200"]:focus {
+            border-color: #14b8a6;
+        }
+
+        /* Latar halaman dengan pola titik halus */
+        body {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.6px, transparent 0.6px);
+            background-size: 18px 18px;
+        }
+
+        /* Tabel: header lebih tegas dan baris yang lebih nyaman dibaca */
+        thead th { letter-spacing: 0.02em; }
+        thead.sticky th { box-shadow: inset 0 -1px 0 #e2e8f0; }
+        tbody tr { transition: background-color 150ms ease; }
+
+        /* Scrollbar yang lebih ramping */
+        * { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Kemunculan halaman yang halus setiap kali tampil */
+        @keyframes ui-fade-up {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: none; }
+        }
+        #view-login, #view-token, #view-exam, #view-result, #admin-dashboard {
+            animation: ui-fade-up 0.35s ease-out both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 h-full flex flex-col no-select" oncontextmenu="return !examActive" oncopy="return !examActive" oncut="return !examActive" onpaste="return !examActive">
 
@@ -2490,43 +2569,15 @@
 
                     <!-- TAB 1: REKAP NILAI & EXCEL -->
                     <div id="admin-tab-results" class="hidden space-y-5">
-                        <div class="flex flex-wrap gap-3 justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <label class="text-xs font-bold text-slate-700">Filter:</label>
-                                <select id="admin-results-semester-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                                    <option value="ALL">Semua Semester</option>
-                                    <option value="Ganjil">Semester Ganjil</option>
-                                    <option value="Genap">Semester Genap</option>
-                                </select>
-                                <select id="admin-results-grade-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                                    <option value="ALL">Semua Kelas (VII/VIII/IX)</option>
-                                    <option value="VII">Kelas VII</option>
-                                    <option value="VIII">Kelas VIII</option>
-                                    <option value="IX">Kelas IX</option>
-                                </select>
-                                <select id="admin-results-subject-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                                    <option value="ALL">Semua Mata Pelajaran</option>
-                                </select>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="exportToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-sm">
-                                    <i class="fa-solid fa-file-excel"></i>
-                                    <span>Download Rekap Excel (.xlsx)</span>
-                                </button>
-                                <button id="btn-reset-exam-results" onclick="resetExamData()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold px-3 py-2.5 rounded-xl transition flex items-center space-x-1.5 border border-rose-200">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                    <span>Hapus Data Nilai</span>
-                                </button>
-                            </div>
-                        </div>
-
                         <div class="space-y-3 bg-white border border-slate-200 rounded-xl p-4">
                             <div class="flex flex-wrap items-end gap-2 justify-between">
                                 <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-table-cells text-teal-600 mr-2"></i>Rekap Daftar Nilai per Siswa</h4>
                                 <div class="flex flex-wrap gap-2">
                                     <select id="matriks-semester" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="Ganjil">Semester Ganjil</option><option value="Genap">Semester Genap</option></select>
-                                    <select id="matriks-grade" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="ALL">Semua Kelas</option><option value="VII">Kelas VII</option><option value="VIII">Kelas VIII</option><option value="IX">Kelas IX</option></select>
-                                    <button type="button" onclick="renderRekapMatriks()" class="bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Tampilkan</button>
+                                    <select id="matriks-grade" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="ALL">Semua Jenjang</option><option value="VII">Kelas VII</option><option value="VIII">Kelas VIII</option><option value="IX">Kelas IX</option></select>
+                                    <select id="matriks-class" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="ALL">Semua Sub-Kelas</option></select>
+                                    <select id="matriks-subject" onchange="renderRekapMatriks()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold"><option value="ALL">Semua Mata Pelajaran</option></select>
+                                    <button type="button" onclick="tampilkanRekapMatriks()" class="bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Tampilkan</button>
                                     <button type="button" onclick="downloadRekapMatriks()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">Download Matriks (Excel)</button>
                                 </div>
                             </div>
@@ -2542,6 +2593,38 @@
                         </div>
                         <div class="space-y-3">
                             <h4 class="font-bold text-slate-800 text-sm flex items-center"><i class="fa-solid fa-users text-teal-600 mr-2"></i> Daftar Nilai Siswa Masuk</h4>
+                            <div class="flex flex-wrap gap-3 justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="text-xs font-bold text-slate-700">Filter:</label>
+                                    <select id="admin-results-semester-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                        <option value="ALL">Semua Semester</option>
+                                        <option value="Ganjil">Semester Ganjil</option>
+                                        <option value="Genap">Semester Genap</option>
+                                    </select>
+                                    <select id="admin-results-grade-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                        <option value="ALL">Semua Kelas (VII/VIII/IX)</option>
+                                        <option value="VII">Kelas VII</option>
+                                        <option value="VIII">Kelas VIII</option>
+                                        <option value="IX">Kelas IX</option>
+                                    </select>
+                                    <select id="admin-results-class-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                        <option value="ALL">Semua Sub-Kelas</option>
+                                    </select>
+                                    <select id="admin-results-subject-filter" onchange="renderAdminTable()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                        <option value="ALL">Semua Mata Pelajaran</option>
+                                    </select>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="exportToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-sm">
+                                        <i class="fa-solid fa-file-excel"></i>
+                                        <span>Download Rekap Excel (.xlsx)</span>
+                                    </button>
+                                    <button type="button" id="btn-reset-exam-results" onclick="resetExamData()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold px-3 py-2.5 rounded-xl transition flex items-center space-x-1.5 border border-rose-200">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        <span>Hapus Data Nilai</span>
+                                    </button>
+                                </div>
+                            </div>
                             <div class="overflow-auto max-h-[60vh] border border-slate-200 rounded-xl">
                                 <table class="w-full text-left text-xs">
                                     <thead class="sticky top-0 z-10 bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
@@ -3103,6 +3186,20 @@
                     <i class="fa-solid fa-plus mr-1"></i> Sisipkan ke Soal / Jawaban
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LIHAT JAWABAN ESSAY SISWA -->
+    <div id="answers-modal" onclick="if (event.target === this) closeAnswersModal()" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.6); align-items:center; justify-content:center; padding:16px;">
+        <div style="background:#ffffff; border-radius:16px; width:100%; max-width:640px; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 25px 50px -12px rgba(0,0,0,0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:16px; border-bottom:1px solid #e2e8f0;">
+                <div>
+                    <h3 id="answers-modal-title" style="font-weight:700; color:#1e293b; font-size:14px;"></h3>
+                    <p id="answers-modal-sub" style="font-size:12px; color:#64748b; margin-top:4px;"></p>
+                </div>
+                <button type="button" onclick="closeAnswersModal()" style="font-size:22px; line-height:1; color:#64748b; padding:2px 8px; background:none; border:0; cursor:pointer;">&times;</button>
+            </div>
+            <div id="answers-modal-body" style="padding:16px; overflow-y:auto; display:flex; flex-direction:column; gap:12px;"></div>
         </div>
     </div>
 
@@ -5540,11 +5637,13 @@
             let correctCount = 0;
             let mcTotalCount = 0;
             let essayEntries = [];
+            let essayDetail = [];
 
             examQuestions.forEach((q, idx) => {
                 if (q.type === 'essay') {
                     const ansText = typeof userAnswers[idx] === 'string' ? userAnswers[idx].trim() : '';
                     essayEntries.push(`No.${idx + 1}: ${ansText || '(Tidak dijawab)'}`);
+                    essayDetail.push({ no: idx + 1, answer: ansText });
                 } else {
                     mcTotalCount++;
                     if (userAnswers[idx] === q.correct) {
@@ -5575,6 +5674,7 @@
                 totalAllQuestions: examQuestions.length,
                 essayCount: essayEntries.length,
                 essayAnswers: essaySummary,
+                essayList: essayDetail,
                 score: finalScore,
                 violations: violationCount,
                 kkm: kkmUsed,
@@ -5687,72 +5787,132 @@
             return Date.parse(r.createdAt || '') || 0;
         }
 
-        function buildRekapMatriks(semester, grade) {
+        function buildRekapMatriks(semester, grade, classFilter, subjectFilter) {
+            const wantClass = normClassName(classFilter);
+            const wantSubject = (subjectFilter && subjectFilter !== 'ALL') ? String(subjectFilter).trim() : '';
             const byNisn = {};
             getRekapSourceList().forEach(r => {
                 if ((r.semester || 'Ganjil') !== semester || r.ulangDiizinkan === true) return;
                 const cls = r.class || r.className || '';
                 const g = r.grade || detectGradeFromClassName(cls);
                 if (grade !== 'ALL' && g !== grade) return;
+                if (wantClass && wantClass !== 'ALL' && normClassName(cls) !== wantClass) return;
+                const subjKey = String(r.subject || '').trim();
+                if (wantSubject && subjKey !== wantSubject) return;
                 const nisn = String(r.nisn || '').trim();
                 if (!nisn) return;
                 const row = byNisn[nisn] || (byNisn[nisn] = { nisn: nisn, name: r.name || '', className: cls, scores: {} });
                 const t = recordTimeValue(r);
-                const prev = row.scores[r.subject];
+                const prev = row.scores[subjKey];
                 if (!prev || t >= prev.t) {
-                    row.scores[r.subject] = { score: Number(r.score) || 0, kkm: (r.kkm !== undefined ? Number(r.kkm) : getKKM(r.subject)), t: t };
+                    row.scores[subjKey] = { score: Number(r.score) || 0, kkm: (r.kkm !== undefined ? Number(r.kkm) : getKKM(subjKey)), t: t };
                 }
             });
             const rows = Object.keys(byNisn).map(k => byNisn[k]);
             rows.sort((a, b) => (a.className || '').localeCompare(b.className || '') || (a.name || '').localeCompare(b.name || ''));
-            const subjects = SUBJECT_LIST.filter(s => rows.some(rw => rw.scores[s] !== undefined));
+            const subjects = wantSubject
+                ? (rows.length > 0 ? [wantSubject] : [])
+                : SUBJECT_LIST.filter(s => rows.some(rw => rw.scores[s] !== undefined));
             return { rows: rows, subjects: subjects };
+        }
+
+        // Isi dropdown mapel: tampilkan jumlah siswa per mapel sesuai filter semester & kelas
+        function populateSubjectSelect(selectId, semester, grade, classFilter) {
+            const sel = document.getElementById(selectId);
+            if (!sel) return;
+            const prev = sel.value || 'ALL';
+            const wantClass = normClassName(classFilter);
+            const counts = {};
+            getRekapSourceList().forEach(r => {
+                if ((r.semester || 'Ganjil') !== semester || r.ulangDiizinkan === true) return;
+                const cls = r.class || r.className || '';
+                const g = r.grade || detectGradeFromClassName(cls);
+                if (grade && grade !== 'ALL' && g !== grade) return;
+                if (wantClass && wantClass !== 'ALL' && normClassName(cls) !== wantClass) return;
+                const subj = String(r.subject || '').trim();
+                const nisn = String(r.nisn || '').trim();
+                if (!subj || !nisn) return;
+                (counts[subj] || (counts[subj] = {}))[nisn] = true;
+            });
+            const ordered = [];
+            const seen = {};
+            const add = (v) => {
+                const label = String(v || '').trim();
+                if (!label || seen[label]) return;
+                seen[label] = true;
+                ordered.push(label);
+            };
+            SUBJECT_LIST.forEach(add);
+            Object.keys(counts).forEach(add);
+            sel.innerHTML = '<option value="ALL">Semua Mata Pelajaran</option>' + ordered.map(subj => {
+                const n = counts[subj] ? Object.keys(counts[subj]).length : 0;
+                const note = n ? ' (' + n + ' siswa)' : ' (belum ada nilai)';
+                return '<option value="' + escHtml(subj) + '">' + escHtml(subj + note) + '</option>';
+            }).join('');
+            sel.value = (prev === 'ALL' || ordered.indexOf(prev) !== -1) ? prev : 'ALL';
         }
 
         function renderRekapMatriks() {
             const wrap = document.getElementById('matriks-wrap');
             if (!wrap) return;
-            const semester = (document.getElementById('matriks-semester') || {}).value || 'Ganjil';
-            const grade = (document.getElementById('matriks-grade') || {}).value || 'ALL';
-            const data = buildRekapMatriks(semester, grade);
-            window.__matriksData = { semester: semester, grade: grade, data: data };
             const info = document.getElementById('matriks-info');
-            if (data.rows.length === 0) {
-                wrap.innerHTML = '<p class="p-4 text-center text-xs text-slate-400">Belum ada nilai untuk semester dan kelas ini.</p>';
-                if (info) info.textContent = '';
-                return;
-            }
-            let html = '<table class="min-w-full text-xs border-collapse"><thead class="sticky top-0 z-10 bg-slate-100"><tr>';
-            html += '<th class="p-2 border border-slate-200 text-left">No</th><th class="p-2 border border-slate-200 text-left">NISN</th><th class="p-2 border border-slate-200 text-left">Nama</th><th class="p-2 border border-slate-200 text-left">Kelas</th>';
-            data.subjects.forEach(s => { html += '<th class="p-2 border border-slate-200 text-center align-bottom min-w-[70px]">' + escHtml(s) + '</th>'; });
-            html += '<th class="p-2 border border-slate-200 text-center">Tuntas</th><th class="p-2 border border-slate-200 text-center">Rata-rata</th></tr></thead><tbody>';
-            data.rows.forEach((rw, i) => {
-                html += '<tr><td class="p-2 border border-slate-200">' + (i + 1) + '</td>' +
-                    '<td class="p-2 border border-slate-200 font-mono">' + escHtml(rw.nisn) + '</td>' +
-                    '<td class="p-2 border border-slate-200 font-semibold whitespace-nowrap">' + escHtml(rw.name) + '</td>' +
-                    '<td class="p-2 border border-slate-200">' + escHtml(rw.className) + '</td>';
-                let tuntas = 0, taken = 0, sum = 0;
-                data.subjects.forEach(s => {
-                    const c = rw.scores[s];
-                    if (!c) { html += '<td class="p-2 border border-slate-200 text-center text-slate-300">-</td>'; return; }
-                    taken++; sum += c.score;
-                    const ok = c.score >= c.kkm;
-                    if (ok) tuntas++;
-                    html += '<td class="p-2 border border-slate-200 text-center font-bold ' + (ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700') + '" title="KKM ' + c.kkm + '">' + c.score + '</td>';
+            try {
+                populateClassSelect('matriks-class');
+                const semester = (document.getElementById('matriks-semester') || {}).value || 'Ganjil';
+                const grade = (document.getElementById('matriks-grade') || {}).value || 'ALL';
+                const classFilter = (document.getElementById('matriks-class') || {}).value || 'ALL';
+                populateSubjectSelect('matriks-subject', semester, grade, classFilter);
+                const subjectFilter = (document.getElementById('matriks-subject') || {}).value || 'ALL';
+                const data = buildRekapMatriks(semester, grade, classFilter, subjectFilter);
+                window.__matriksData = { semester: semester, grade: grade, classFilter: classFilter, subjectFilter: subjectFilter, data: data };
+                if (data.rows.length === 0) {
+                    wrap.innerHTML = '<p class="p-4 text-center text-xs text-slate-400">Belum ada nilai untuk filter yang dipilih.</p>';
+                    if (info) info.textContent = '';
+                    return;
+                }
+                let html = '<table class="min-w-full text-xs border-collapse"><thead class="sticky top-0 z-10 bg-slate-100"><tr>';
+                html += '<th class="p-2 border border-slate-200 text-left">No</th><th class="p-2 border border-slate-200 text-left">NISN</th><th class="p-2 border border-slate-200 text-left">Nama</th><th class="p-2 border border-slate-200 text-left">Kelas</th>';
+                data.subjects.forEach(s => { html += '<th class="p-2 border border-slate-200 text-center align-bottom min-w-[70px]">' + escHtml(s) + '</th>'; });
+                html += '<th class="p-2 border border-slate-200 text-center">Tuntas</th><th class="p-2 border border-slate-200 text-center">Rata-rata</th></tr></thead><tbody>';
+                data.rows.forEach((rw, i) => {
+                    html += '<tr><td class="p-2 border border-slate-200">' + (i + 1) + '</td>' +
+                        '<td class="p-2 border border-slate-200 font-mono">' + escHtml(rw.nisn) + '</td>' +
+                        '<td class="p-2 border border-slate-200 font-semibold whitespace-nowrap">' + escHtml(rw.name) + '</td>' +
+                        '<td class="p-2 border border-slate-200">' + escHtml(rw.className) + '</td>';
+                    let tuntas = 0, taken = 0, sum = 0;
+                    data.subjects.forEach(s => {
+                        const c = rw.scores[s];
+                        if (!c) { html += '<td class="p-2 border border-slate-200 text-center text-slate-300">-</td>'; return; }
+                        taken++; sum += c.score;
+                        const ok = c.score >= c.kkm;
+                        if (ok) tuntas++;
+                        html += '<td class="p-2 border border-slate-200 text-center font-bold ' + (ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700') + '" title="KKM ' + c.kkm + '">' + c.score + '</td>';
+                    });
+                    const avg = taken ? (sum / taken).toFixed(1) : '-';
+                    html += '<td class="p-2 border border-slate-200 text-center font-semibold">' + tuntas + '/' + taken + '</td>' +
+                        '<td class="p-2 border border-slate-200 text-center font-semibold">' + avg + '</td></tr>';
                 });
-                const avg = taken ? (sum / taken).toFixed(1) : '-';
-                html += '<td class="p-2 border border-slate-200 text-center font-semibold">' + tuntas + '/' + taken + '</td>' +
-                    '<td class="p-2 border border-slate-200 text-center font-semibold">' + avg + '</td></tr>';
-            });
-            html += '</tbody></table>';
-            wrap.innerHTML = html;
-            if (info) info.textContent = data.rows.length + ' siswa, ' + data.subjects.length + ' mata pelajaran. Kotak hijau = mencapai KKM, merah = di bawah KKM.';
+                html += '</tbody></table>';
+                wrap.innerHTML = html;
+                if (info) info.textContent = data.rows.length + ' siswa, ' + data.subjects.length + ' mata pelajaran. Kotak hijau = mencapai KKM, merah = di bawah KKM.';
+            } catch (err) {
+                console.error('Rekap matriks gagal ditampilkan:', err);
+                wrap.innerHTML = '<p class="p-4 text-center text-xs text-rose-600">Rekap belum bisa ditampilkan: ' + escHtml(err && err.message ? err.message : String(err)) + '</p>';
+                if (info) info.textContent = '';
+            }
+        }
+
+        function tampilkanRekapMatriks() {
+            renderRekapMatriks();
+            const wrap = document.getElementById('matriks-wrap');
+            if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function downloadRekapMatriks() {
             if (typeof XLSX === 'undefined') { showMessageBox('Pustaka Excel belum termuat. Periksa koneksi internet.', 'Gagal', 'warning'); return; }
+            renderRekapMatriks();
             const m = window.__matriksData;
-            if (!m || !m.data || m.data.rows.length === 0) { showMessageBox('Tampilkan rekap matriks dulu.', 'Info'); return; }
+            if (!m || !m.data || m.data.rows.length === 0) { showMessageBox('Belum ada nilai untuk semester dan kelas yang dipilih.', 'Info'); return; }
             const aoa = [['No', 'NISN', 'Nama', 'Kelas'].concat(m.data.subjects, ['Tuntas', 'Rata-rata'])];
             m.data.rows.forEach((rw, i) => {
                 const line = [i + 1, rw.nisn, rw.name, rw.className];
@@ -5769,7 +5929,7 @@
             });
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Matriks');
-            XLSX.writeFile(wb, 'Matriks-Nilai-' + m.semester + '-' + m.grade + '.xlsx');
+            XLSX.writeFile(wb, 'Matriks-Nilai-' + m.semester + '-' + m.grade + (m.classFilter && m.classFilter !== 'ALL' ? '-' + String(m.classFilter).replace(/[^a-zA-Z0-9]/g, '_') : '') + (m.subjectFilter && m.subjectFilter !== 'ALL' ? '-' + String(m.subjectFilter).replace(/[^a-zA-Z0-9]/g, '_') : '') + '.xlsx');
         }
 
         async function restoreFromRecoveryCode() {
@@ -6282,7 +6442,80 @@
             showMessageBox('Siswa diizinkan mengulang. Nilai lama tetap tersimpan sebagai riwayat.', 'Berhasil');
         }
 
+        // ===== Sub-kelas (filter Rekap & Excel) =====
+        function normClassName(value) {
+            return String(value || '').trim().toUpperCase().replace(/\s+/g, '');
+        }
+
+        function getConfiguredClassList() {
+            try {
+                return String(getSiteSettings().classes || '').split(',').map(c => c.trim()).filter(Boolean);
+            } catch (e) { return []; }
+        }
+
+        function populateClassSelect(selectId) {
+            const sel = document.getElementById(selectId);
+            if (!sel) return;
+            const prev = sel.value || 'ALL';
+            const seen = {};
+            const ordered = [];
+            const addClass = (value) => {
+                const label = String(value || '').trim();
+                const key = normClassName(label);
+                if (!label || seen[key]) return;
+                seen[key] = true;
+                ordered.push(label);
+            };
+            getConfiguredClassList().forEach(addClass);
+            getRekapSourceList().forEach(r => addClass(r.class || r.className));
+            sel.innerHTML = '<option value="ALL">Semua Sub-Kelas</option>' +
+                ordered.map(c => '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>').join('');
+            sel.value = (prev === 'ALL' || ordered.indexOf(prev) !== -1) ? prev : 'ALL';
+        }
+
+        // ===== Jawaban essay siswa (detail per soal) =====
+        function parseEssayItems(item) {
+            if (Array.isArray(item.essayList) && item.essayList.length > 0) {
+                return item.essayList.map(e => ({ no: e.no, answer: String(e.answer || '').trim() }));
+            }
+            // Data lama (sebelum fitur ini): pecah dari teks ringkas "No.1: ... | No.2: ..."
+            const raw = item.essayAnswers && item.essayAnswers !== '-' ? String(item.essayAnswers) : '';
+            if (!raw) return [];
+            return raw.split(' | ').map((part, idx) => {
+                const m = part.match(/^No\.(\d+):\s*([\s\S]*)$/);
+                return m ? { no: Number(m[1]), answer: m[2].trim() } : { no: idx + 1, answer: part.trim() };
+            });
+        }
+
+        function openAnswersModal(item) {
+            const modal = document.getElementById('answers-modal');
+            const body = document.getElementById('answers-modal-body');
+            if (!modal || !body) return;
+            const items = parseEssayItems(item);
+            document.getElementById('answers-modal-title').textContent =
+                (item.name || '-') + ' • ' + (item.class || '-') + ' • NISN ' + (item.nisn || '-');
+            document.getElementById('answers-modal-sub').textContent =
+                (item.subject || '-') + ' (' + (item.teacher || '-') + ') • Semester ' + (item.semester || 'Ganjil') + ' • ' + (item.timestamp || '');
+            if (items.length === 0) {
+                body.innerHTML = '<p style="font-size:13px; color:#94a3b8; text-align:center;">Tidak ada jawaban essay pada ujian ini.</p>';
+            } else {
+                body.innerHTML = items.map(e =>
+                    '<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px;">' +
+                    '<p style="font-size:12px; font-weight:700; color:#0f766e; margin-bottom:6px;">Soal Essay No.' + escHtml(e.no) + '</p>' +
+                    '<p style="font-size:13px; color:#1e293b; white-space:pre-wrap; word-break:break-word;">' + escHtml(e.answer || '(Tidak dijawab)') + '</p>' +
+                    '</div>'
+                ).join('');
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeAnswersModal() {
+            const modal = document.getElementById('answers-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
         function renderAdminTable() {
+            populateClassSelect('admin-results-class-filter');
             if (document.getElementById('matriks-wrap') && typeof renderRekapMatriks === 'function') renderRekapMatriks();
             const tbody = document.getElementById('admin-table-body');
             if (!tbody) return;
@@ -6319,6 +6552,12 @@
                 list = list.filter(item => item.subject === filterSubject);
             }
 
+            const clsFilterSelect = document.getElementById('admin-results-class-filter');
+            const filterClass = clsFilterSelect ? clsFilterSelect.value : 'ALL';
+            if (filterClass && filterClass !== 'ALL') {
+                list = list.filter(item => normClassName(item.class) === normClassName(filterClass));
+            }
+
             if (list.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="11" class="p-4 text-center text-slate-400">Belum ada data siswa yang mengumpulkan ujian untuk filter yang dipilih.</td></tr>`;
                 return;
@@ -6327,9 +6566,12 @@
             list.forEach((item, index) => {
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-50 transition border-b border-slate-100" + (Number(item.violations) > 0 ? " bg-rose-50" : "");
-                const essayText = item.essayAnswers && item.essayAnswers !== '-'
-                    ? `<span class="text-purple-800 font-medium">${escHtml(item.essayAnswers)}</span>`
-                    : `<span class="text-slate-400">-</span>`;
+                const essayItems = parseEssayItems(item);
+                const essayText = essayItems.length > 0
+                    ? '<div style="white-space:pre-line; font-size:11px; color:#5b21b6; line-height:1.5; max-width:280px;">' +
+                        essayItems.map(e => 'No.' + escHtml(e.no) + ': ' + escHtml((e.answer || '(Tidak dijawab)').slice(0, 90)) + ((e.answer || '').length > 90 ? '…' : '')).join('\n') +
+                      '</div><button type="button" class="btn-view-answers" style="margin-top:6px; padding:4px 8px; font-size:11px; font-weight:600; color:#0f766e; background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px; cursor:pointer;">Lihat lengkap</button>'
+                    : '<span class="text-slate-400">-</span>';
                 tr.innerHTML = `
                     <td class="p-3 font-medium">${index + 1}</td>
                     <td class="p-3 text-slate-500">${escHtml(item.timestamp)}</td>
@@ -6343,6 +6585,8 @@
                     <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${Number(item.violations) > 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}">${escHtml(item.violations)}x</span></td>
                     <td class="p-3 text-center">${item.ulangDiizinkan ? '<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Diizinkan ulang</span>' : '<button type="button" class="btn-del-result px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-semibold"><i class="fa-solid fa-rotate-left mr-1"></i>Izinkan Ulang</button>'}</td>
                 `;
+                const btnView = tr.querySelector('.btn-view-answers');
+                if (btnView) btnView.addEventListener('click', () => openAnswersModal(item));
                 const btn = tr.querySelector('.btn-del-result');
                 if (btn) btn.addEventListener('click', () => deleteExamResult(item._docId || '', item.recordId || ''));
                 tbody.appendChild(tr);
@@ -6381,6 +6625,12 @@
                 list = list.filter(item => item.subject === filterSubject);
             }
 
+            const clsFilterSelect = document.getElementById('admin-results-class-filter');
+            const filterClass = clsFilterSelect ? clsFilterSelect.value : 'ALL';
+            if (filterClass && filterClass !== 'ALL') {
+                list = list.filter(item => normClassName(item.class) === normClassName(filterClass));
+            }
+
             if (list.length === 0) {
                 showMessageBox('Belum ada data nilai siswa untuk diexport ke Excel!', 'Data Kosong', 'warning');
                 return;
@@ -6411,9 +6661,10 @@
             XLSX.utils.book_append_sheet(workbook, worksheet, "Rekap Nilai Ujian");
             const safeSem = filterSemester === 'ALL' ? 'Semua_Semester' : `Sem_${filterSemester}`;
             const safeGrade = filterGrade === 'ALL' ? 'Semua_Kelas' : `Kelas_${filterGrade}`;
+            const safeClass = filterClass === 'ALL' ? '' : '_' + String(filterClass).replace(/[^a-zA-Z0-9]/g, '_');
             const safeSubject = (filterSubject === 'ALL' ? 'Semua_Mapel' : filterSubject).replace(/[^a-zA-Z0-9]/g, '_');
             const safeSchool = cfg.schoolName.replace(/[^a-zA-Z0-9]/g, '_');
-            XLSX.writeFile(workbook, `Rekap_Ujian_${safeSem}_${safeGrade}_${safeSubject}_${safeSchool}.xlsx`);
+            XLSX.writeFile(workbook, `Rekap_Ujian_${safeSem}_${safeGrade}${safeClass}_${safeSubject}_${safeSchool}.xlsx`);
         }
 
         async function resetExamData() {
